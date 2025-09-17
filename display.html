@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Records</title></head>
+<body>
+  <h1>Records</h1>
+  <table border="1" id="rows"><tr><td>Loading...</td></tr></table>
+  <script src="./assets/app.js"></script>
+  <script>
+    (async ()=>{
+      try{
+        const all = await fetchRows();
+        document.getElementById('rows').innerHTML = all.map(r=>"<tr><td>"+r.join("</td><td>")+"</td></tr>").join("");
+      }catch(e){
+        document.getElementById('rows').innerHTML = "<tr><td>Error:"+e+"</td></tr>";
+      }
+    })();
+  </script>
+</body>
+</html>
